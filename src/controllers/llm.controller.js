@@ -65,9 +65,13 @@ export const processLLMQuery = async (req, res, next) => {
         name: topPlace.name,
         address: topPlace.address,
         rating: topPlace.rating,
+        user_ratings_total: topPlace.user_ratings_total,
+        latitude: topPlace.latitude,
+        longitude: topPlace.longitude,
         embed_url: topPlace.embed_url,
         maps_url: topPlace.maps_url,
         directions_url: topPlace.directions_url,
+        phone_number: topPlace.phone_number,
       } : null,
       all_places: places,
     });

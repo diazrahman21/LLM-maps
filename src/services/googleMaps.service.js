@@ -35,7 +35,7 @@ class GoogleMapsService {
           radius,
           key: this.apiKey,
         },
-        timeout: 10000, // 10 second timeout
+        timeout: 30000, // 30 second timeout
       });
 
       if (response.data.status === 'ZERO_RESULTS') {
@@ -100,7 +100,7 @@ class GoogleMapsService {
           type,
           key: this.apiKey,
         },
-        timeout: 10000,
+        timeout: 30000,
       });
 
       if (response.data.status === 'ZERO_RESULTS') {
@@ -156,7 +156,7 @@ class GoogleMapsService {
           fields: 'name,formatted_address,geometry,rating,opening_hours,formatted_phone_number,website,price_level,types,user_ratings_total',
           key: this.apiKey,
         },
-        timeout: 10000,
+        timeout: 30000,
       });
 
       if (response.data.status !== 'OK') {
@@ -287,7 +287,7 @@ class GoogleMapsService {
           address,
           key: this.apiKey,
         },
-        timeout: 10000,
+        timeout: 30000,
       });
 
       if (response.data.status !== 'OK') {
