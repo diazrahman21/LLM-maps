@@ -8,6 +8,7 @@ required_open_webui_version: 0.3.0
 
 import requests
 import json
+import os
 from typing import Optional
 from pydantic import BaseModel, Field
 
@@ -111,8 +112,11 @@ class Tools:
                 # Use static map image instead of iframe (Open WebUI may not render iframe)
                 if top.get('latitude') and top.get('longitude'):
                     # Google Static Maps API image - this will display in chat
-                    img_url = f"https://maps.googleapis.com/maps/api/staticmap?center={top['latitude']},{top['longitude']}&zoom=15&size=600x400&markers=color:red%7C{top['latitude']},{top['longitude']}&key=AIzaSyD4To9Hcqd3kSie_GS1AkwyI9vGsOMXtyM"
-                    result += f"![Map Preview]({img_url})\n\n"
+                    # Note: API key should be obtained from backend or environment variables
+                    # Do not hardcode API keys in frontend tools
+                    if top.get('maps_api_key'):
+                        img_url = f"https://maps.googleapis.com/maps/api/staticmap?center={top['latitude']},{top['longitude']}&zoom=15&size=600x400&markers=color:red%7C{top['latitude']},{top['longitude']}&key={top['maps_api_key']}"
+                        result += f"![Map Preview]({img_url})\n\n"
                 
                 # Action buttons
                 result += f"[View on Google Maps]({top['maps_url']}) | "
